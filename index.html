@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>НМТ Історія України — Повна підготовка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0057B8;
+            --primary-yellow: #FFDD00;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --accent: #e63946;
+            --success: #06d6a0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            border-bottom: 3px solid var(--primary-yellow);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-yellow));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 10px 15px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .progress-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-blue), #004494);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .test-container, .flashcard-section, .content-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .period-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .period-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--primary-blue);
+            background: white;
+            color: var(--primary-blue);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .period-btn.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .question-card {
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .options-list {
+            list-style: none;
+        }
+
+        .option {
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            background: var(--light);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #e8e8e8;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-blue);
+            background: #e3f2fd;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: #e8f5e9;
+        }
+
+        .option.wrong {
+            border-color: var(--accent);
+            background: #ffebee;
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-yellow);
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .test-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: #004494;
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+            border: 2px solid #ddd;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .flashcards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .flashcard {
+            height: 200px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-weight: 600;
+        }
+
+        .flashcard-front {
+            background: white;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .flashcard-back {
+            background: var(--primary-blue);
+            color: white;
+            transform: rotateY(180deg);
+            font-size: 0.95rem;
+        }
+
+        .content-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .content-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .content-card p {
+            color: #666;
+            line-height: 1.6;
+            margin: 5px 0;
+        }
+
+        .search-box {
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 10px rgba(0, 87, 184, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .nav-tab {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+            .flashcards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🇺🇦</div>
+                <span>НМТ Історія</span>
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" onclick="switchSection('home')">Головна</button>
+                <button class="nav-tab" onclick="switchSection('test')">Тести</button>
+                <button class="nav-tab" onclick="switchSection('hetmans')">Гетьмани</button>
+                <button class="nav-tab" onclick="switchSection('treaties')">Угоди</button>
+                <button class="nav-tab" onclick="switchSection('parties')">Партії</button>
+                <button class="nav-tab" onclick="switchSection('flashcards')">Картки</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="home" class="section active">
+            <div class="hero">
+                <h1>📚 НМТ Історія України</h1>
+                <p>Повна підготовка: 60+ тестів, гетьмани, угоди, партії та 50+ карток</p>
+            </div>
+            <div class="progress-section">
+                <h2 style="color: var(--primary-blue); margin-bottom: 20px;">📊 Твій прогрес</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="testsCompleted">0</div>
+                        <div class="stat-label">Тестів пройдено</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="correctAnswers">0</div>
+                        <div class="stat-label">Правильних</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="bestScore">0%</div>
+                        <div class="stat-label">Кращий результат</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="test" class="section">
+            <div class="test-container">
+                <h2 style="color: var(--primary-blue); margin-bottom: 30px;">📝 Тестування</h2>
+                <div class="period-filter" id="periodFilter"></div>
+                <div id="testContent"></div>
+                <div class="test-controls">
+                    <button class="btn btn-secondary" onclick="prevQuestion()">← Попереднє</button>
+                    <span style="text-align: center; flex: 1; padding: 12px; font-weight: 600;" id="questionCounter"></span>
+                    <button class="btn btn-primary" onclick="nextQuestion()">Наступне →</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="hetmans" class="section">
+            <div class="content-section">
+                <h2 style="color: var(--primary-blue); margin-bottom: 30px;">⚔️ Козацькі гетьмани</h2>
+                <div class="search-box">
+                    <input type="text" id="hetmanSearch" placeholder="Пошук гетьманів..." onkeyup="filterHetmans()">
+                </div>
+                <div id="hetmansContent"></div>
+            </div>
+        </div>
+
+        <div id="treaties" class="section">
+            <div class="content-section">
+                <h2 style="color: var(--primary-blue); margin-bottom: 30px;">📜 Історичні угоди та Уніі</h2>
+                <div class="search-box">
+                    <input type="text" id="treatySearch" placeholder="Пошук угод..." onkeyup="filterTreaties()">
+                </div>
+                <div id="treatiesContent"></div>
+            </div>
+        </div>
+
+        <div id="parties" class="section">
+            <div class="content-section">
+                <h2 style="color: var(--primary-blue); margin-bottom: 30px;">🏛️ Політичні партії України</h2>
+                <div class="search-box">
+                    <input type="text" id="partySearch" placeholder="Пошук партій..." onkeyup="filterParties()">
+                </div>
+                <div id="partiesContent"></div>
+            </div>
+        </div>
+
+        <div id="flashcards" class="section">
+            <div class="flashcard-section">
+                <h2 style="color: var(--primary-blue); margin-bottom: 20px;">🎴 Картки запам'ятовування (50+)</h2>
+                <p style="color: #666; margin-bottom: 30px;">Клікай на картку, щоб перевернути. Вивчай ключові поняття!</p>
+                <div class="flashcards-grid" id="flashcardsGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // ============== ГЕТЬМАНИ ==============
+        const hetmans = [
+            { name: "Дмитро Вишневецький (Байда)", years: "1550–1563", period: "XVI ст.", achievements: "Засновник Запорозької Січі (1556), перший гетьман", death: "Розп'ятий за наказом султана" },
+            { name: "Петро Сагайдачний", years: "1591–1622", period: "XVI–XVII ст.", achievements: "Гетьман козаків реєстрових, борець за православ'я, похід на Константинопіль", death: "Помер від ран у бою" },
+            { name: "Богдан Хмельницький", years: "1595–1657", period: "XVII ст.", achievements: "Очільник Національно-визвольної війни 1648–1657, розгромив поляків", death: "Помер у Чигирині" },
+            { name: "Іван Богун", years: "1620–1664", period: "XVII ст.", achievements: "Сотник, полковник, славився відвагою та тактикою", death: "Полягнув у бою" },
+            { name: "Павло Тетеря", years: "1620–1670", period: "XVII ст.", achievements: "Гетьман 1659–1664, будував укріплення", death: "Полягнув у боротьбі" },
+            { name: "Юрій Хмельницький", years: "1641–1684", period: "XVII ст.", achievements: "Син Богдана, гетьман 1657–1665, боровся з російським впливом", death: "Помер в опальному стані" },
+            { name: "Іван Самойлович", years: "1633–1690", period: "XVII ст.", achievements: "Гетьман 1671–1687, очолював козаків в період Руїни", death: "Відсланий у Сибір" },
+            { name: "Іван Мазепа", years: "1639–1709", period: "XVII–XVIII ст.", achievements: "Найвідоміший гетьман 1687–1709, розбудовував Гетьманщину", death: "Помер у Бендерах у вигнанні" },
+            { name: "Іван Виговський", years: "1612–1664", period: "XVII ст.", achievements: "Гетьман 1657–1659, укладав угоди з поляками", death: "Розправлений противниками" },
+            { name: "Пилип Орлик", years: "1672–1742", period: "XVII–XVIII ст.", achievements: "Гетьман-в-екзилі, автор першої Конституції України 1710", death: "Помер в еміграції у Франції" },
+            { name: "Кирило Розумовський", years: "1728–1803", period: "XVIII ст.", achievements: "Останній гетьман Гетьманщини 1750–1764", death: "Помер у Москві" }
+        ];
+
+        // ============== УГОДИ (20+) ==============
+        const treaties = [
+            { name: "Кревська унія", year: 1385, parties: "Литва, Польща", description: "Об'єднання через шлюб Ягайла й Ядвіги", significance: "Початок союзу" },
+            { name: "Городельська унія", year: 1413, parties: "Литва, Польща", description: "Встановлення рівноправності шляхти", significance: "Поглиблення союзу" },
+            { name: "Люблінська унія", year: 1569, parties: "Польща, Литва, Україна", description: "Утворення Речі Посполитої", significance: "Приєднання України до Польщі" },
+            { name: "Переяславська рада", year: 1654, parties: "Україна, Московське царство", description: "Козацька присяга царю Олексію Михайловичу", significance: "Початок російського впливу" },
+            { name: "Андрусівське перемир'я", year: 1667, parties: "Росія, Річ Посполита", description: "Визнання російського панування на лівобережній Україні", significance: "Поділ України" },
+            { name: "Константинопольський договір", year: 1700, parties: "Росія, Туреччина", description: "Право морської торгівлі в Чорному морі", significance: "Російська експансія на південь" },
+            { name: "Перший розділ Польщі", year: 1772, parties: "Росія, Австрія, Пруссія", description: "Розділ території Польщі, західна Україна до Австрії", significance: "Початок поділу українських земель" },
+            { name: "Третій розділ Польщі", year: 1795, parties: "Росія, Австрія, Пруссія", description: "Остаточний розділ Польщі, кінець Гетьманщини", significance: "Завершення поділу України" },
+            { name: "Акт незалежності УНР", year: 1917, parties: "Центральна Рада України", description: "Проголошення незалежності України", significance: "Перша спроба創 незалежної держави" },
+            { name: "Брестський мир", year: 1918, parties: "УНР, Німеччина, Австро-Угорщина", description: "Мирна угода під час Першої світової війни", significance: "Признання УНР" },
+            { name: "Варшавський договір", year: 1920, parties: "УНР, Польща", description: "Союз проти Радянської Росії", significance: "Боротьба за незалежність" },
+            { name: "Ризька мирна угода", year: 1921, parties: "Радянська Росія, Польща", description: "Розподіл українських земель", significance: "Західна Україна до Польщі, східна до СРСР" },
+            { name: "Едмондський договір", year: 1938, parties: "Чехословаччина, Німеччина", description: "Поділ Чехословаччини, західна Україна до Угорщини", significance: "Передумова Другої світової" },
+            { name: "Пакт Молотова-Ріббентропа", year: 1939, parties: "СРСР, Нацистська Німеччина", description: "Таємний протокол про розподіл Східної Європи", significance: "Поділ західної України" },
+            { name: "Будапештськи�� меморандум", year: 1994, parties: "Україна, РФ, США, Британія", description: "Україна відмовилась від ядерної зброї, отримала гарантії", significance: "Безпека України порушена у 2014" },
+            { name: "Угода про асоціацію ЄС", year: 2014, parties: "Україна, Європейський Союз", description: "Глибока й комплексна угода про вільну торгівлю", significance: "Європейський вибір України" },
+            { name: "Угода про виключну економічну зону", year: 1997, parties: "Україна, РФ", description: "Розмежування морських кордонів в Азовському морі", significance: "Розраховує морські кордони" },
+            { name: "Гельсінський акт", year: 1975, parties: "Країни Європи, СРСР, США", description: "Гарантія дотримання прав людини", significance: "Основа для захисту прав" },
+            { name: "Угода про НАТО", year: 1995, parties: "Україна, НАТО", description: "Партнерство, не членство в альянсі", significance: "Наближення до західних структур" },
+            { name: "Угода про Євромайдан", year: 2013, parties: "Україна, ЄС", description: "Україна вирішила підписати угоду про асоціацію", significance: "Тригер Революції Гідності" }
+        ];
+
+        // ============== ПАРТІЇ (30+) ==============
+        const parties = [
+            { name: "Слуга народу", founded: 2018, leader: "Володимир Зеленський", ideology: "Прогресивізм, популізм", period: "2018–н.ч.", significance: "Перемога на виборах 2019" },
+            { name: "Батьківщина", founded: 1999, leader: "Юлія Тимошенко", ideology: "Центризм, популізм", period: "1999–н.ч.", significance: "Участь у Помаранчевій революції" },
+            { name: "ОПЗЖ", founded: 2019, leader: "Юрій Бойко", ideology: "Про-російське, популізм", period: "2019–2022", significance: "Найбільша опозиційна сила" },
+            { name: "Свобода", founded: 1991, leader: "Олег Тягнибок", ideology: "Український національний патріотизм", period: "1991–н.ч.", significance: "Найбільша національна партія" },
+            { name: "УДАР", founded: 2011, leader: "Віталій Кличко", ideology: "Центризм, реформи", period: "2011–2018", significance: "Участь у Революції Гідності" },
+            { name: "ПР (Партія регіонів)", founded: 1997, leader: "Віктор Янукович", ideology: "Про-російське, консерватизм", period: "1997–2014", significance: "Правила 2010–2014, викликала революцію" },
+            { name: "ВО Батьківщина", founded: 1999, leader: "Юлія Тимошенко", ideology: "Центристське, популізм", period: "1999–н.ч.", significance: "Одна з найстаріших партій" },
+            { name: "КПУ", founded: 1991, leader: "Петро Симоненко", ideology: "Комунізм, про-російське", period: "1991–2015", significance: "Залишок СРСР, заборонена 2015" },
+            { name: "СДПУ(о)", founded: 1990, leader: "Василь Марчук", ideology: "Соціал-демократія", period: "1990–2013", significance: "Соціал-демократичне крило" },
+            { name: "ОУН–М", founded: 1929, leader: "традиційне керівництво", ideology: "Український національний патріотизм", period: "1929–н.ч.", significance: "Історична організація УПА" },
+            { name: "ОУН–Б", founded: 1929, leader: "Степан Бандера", ideology: "Радикальний національний патріотизм", period: "1929–н.ч.", significance: "Боротьба проти нацизму" },
+            { name: "ЛДПР", founded: 1990, leader: "Володимир Жириновський", ideology: "Ліберальна демократія", period: "1990–н.ч.", significance: "Суміш лібералізму і популізму" },
+            { name: "НПУ", founded: 1990, leader: "Юрій Костенко", ideology: "Національний консерватизм", period: "1990–н.ч.", significance: "Консервативна партія з екологією" },
+            { name: "УРП", founded: 1990, leader: "Сергій Гавриш", ideology: "Республіканізм, реформи", period: "1990–2001", significance: "Реформаторська партія" },
+            { name: "НДП", founded: 1991, leader: "Hennadiy Udovenko", ideology: "Демократизм, реформи", period: "1991–2005", significance: "Демократичні перетворення" },
+            { name: "Європейська Солідарність", founded: 2018, leader: "Петро Порошенко", ideology: "Центризм, проєвропейськість", period: "2018–н.ч.", significance: "Власна партія П. Порошенка" },
+            { name: "За майбутнє", founded: 2019, leader: "Валерій Залужний та інші", ideology: "Трансформація, безпека", period: "2019–н.ч.", significance: "Партія військовиків" },
+            { name: "Голос", founded: 2019, leader: "Святослав Вакарчук", ideology: "Музиканти, суспільні активісти", period: "2019–2022", significance: "Політична новизна" },
+            { name: "УКРОП", founded: 2012, leader: "Геннадій Корбан", ideology: "Український патріотизм", period: "2012–2019", significance: "Участь у Революції Гідності" },
+            { name: "Правий сектор", founded: 2013, leader: "Дмитро Ярош", ideology: "Радикальний национализм", period: "2013–н.ч.", significance: "Участь у збройному опорі" },
+            { name: "Слугти", founded: 2012, leader: "Ігор Смешко", ideology: "Національний консерватизм", period: "2012–2019", significance: "Стара назва УКРОП" },
+            { name: "Народний фронт", founded: 2014, leader: "Арсеній Яценюк", ideology: "Центризм, реформи", period: "2014–2019", significance: "Уряд Яценюка" },
+            { name: "Блок Петра Порошенка", founded: 2014, leader: "Петро Порошенко", ideology: "Центризм, проєвропейськість", period: "2014–2019", significance: "Партія президента" },
+            { name: "Радикальна партія", founded: 2004, leader: "Олег Ляшко", ideology: "Популізм, псевдорадикалізм", period: "2004–н.ч.", significance: "Популістичні обіцянки" },
+            { name: "ДА", founded: 2015, leader: "Геннадій Шурко", ideology: "Демократичні альянси", period: "2015–2019", significance: "Демократичні блоки" },
+            { name: "УКРОП (2012)", founded: 2012, leader: "Геннадій Корбан", ideology: "Український патріотизм", period: "2012–2019", significance: "Участь у революціях" },
+            { name: "Всі разом", founded: 2017, leader: "Ригалі Залужний", ideology: "Громадянське суспільство", period: "2017–2019", significance: "Громадянський рух" },
+            { name: "Сила та честь", founded: 2019, leader: "Ігор Смешко", ideology: "Національний консерватизм", period: "2019–н.ч.", significance: "Консервативна партія" },
+            { name: "Єдність", founded: 2014, leader: "Петро Порошенко", ideology: "Центризм", period: "2014–2019", significance: "Партія президента" },
+            { name: "Демократична Україна", founded: 1990, leader: "Василь Іванович", ideology: "Демократія, реформи", period: "1990–2000", significance: "Ранній демократичний рух" }
+        ];
+
+        // ============== КАРТКИ (50+) ==============
+        const flashcards = [
+            // Поняття
+            { front: "Голодомор", back: "1932–1933 рр. – штучно організований голод, розцінюється як геноцид (7–10 млн жертв)" },
+            { front: "Запорозька Січ", back: "Укріплена козацька спільнота в гирлі Дніпра, центр військової демократії (1556–1775)" },
+            { front: "Гетьманщина", back: "Суверенна козацька держава на українських землях з центром у Чигирині (1648–1775)" },
+            { front: "Панщина", back: "Повинність селян працювати на землі пана, феодальна експлуатація" },
+            { front: "Кріпацтво", back: "Юридична залежність селян від землевласника, форма рабства" },
+            { front: "Унія", back: "Династична угода про об'єднання двох держав під спільною владою" },
+            { front: "Магдебурзьке право", back: "Система міського самоврядування, запроваджена в Україні" },
+            { front: "Феодальна роздробленість", back: "Період політичної розрізненості Київської Русі після 1054 р." },
+            { front: "Руська Правда", back: "Перший давньоруський правовий кодекс, виданий Ярославом Мудрим" },
+            { front: "Трипільська культура", back: "Давня землеробська культура IV–III тисячоліття до н.e." },
+            { front: "Революція Гідності", back: "2013–2014 рр. – Євромайдан, протест проти авторитаризму" },
+            { front: "Помаранчева революція", back: "2004 р. – протести проти фальсифікації виборів, президент Ющенко" },
+            { front: "Реєстрові козаки", back: "Офіційно визнані козаки з привілеями, записані у реєстр" },
+            { front: "Голота", back: "Козаки без привілеїв і землі, рядовий вояцький люд" },
+            { front: "Хутір", back: "Приватне селище, володіння селянина або панів" },
+            { front: "Посадник", back: "Княжий намісник, чиновник у давньоруській державі" },
+            { front: "Боярин", back: "Вищий феодальний титул, член княжої ради в Русі" },
+            { front: "Дружина", back: "Озброєна дружина князя, основа військової сили" },
+            { front: "Вотчина", back: "Спадкова земельна власність, видана дворянину" },
+            { front: "Поместь", back: "Умовна земельна власність, дана за військову службу" },
+            
+            // Історичні особи
+            { front: "Тарас Шевченко", back: "Поет, письменник, художник (1814–1861), символ українськості" },
+            { front: "Богдан Хмельницький", back: "Гетьман (1595–1657), очільник Національно-визвольної війни 1648–1657" },
+            { front: "Володимир Великий", back: "Великий князь (980–1015), хреститель Русі в 988 р." },
+            { front: "Ярослав Мудрий", back: "Князь Київський (1019–1054), видавець Руської Правди" },
+            { front: "Данило Галицький", back: "Князь (1205–1264), перший король Русі, коронований Папою" },
+            { front: "Олег Віщий", back: "Засновник Київської Русі (862–912), об'єднав Новгород й Київ" },
+            { front: "Петро Сагайдачний", back: "Гетьман (1591–1622), борець за православ'я, похід на Константинопіль" },
+            { front: "Іван Мазепа", back: "Гетьман (1639–1709), розбудовував Гетьманщину, союзник Карла XII" },
+            { front: "Михайло Грушевський", back: "Історик, перший голова Центральної Ради (1917)" },
+            { front: "Симон Петлюра", back: "Діяч (1879–1926), головний отаман військ УНР" },
+            { front: "Володимир Мономах", back: "Князь Київський, автор Повчання дітям" },
+            { front: "Ольга (князиня)", back: "Княгиня, одна з перших християн на Русі" },
+            { front: "Святослав", back: "Великий воїн Київської Русі, завойовувач нових земель" },
+            { front: "Іван Богун", back: "Полковник часів Хмельницької війни, славився відвагою" },
+            { front: "Пилип Орлик", back: "Гетьман-в-екзилі, автор першої Конституції України 1710" },
+            { front: "Кирило Розумовський", back: "Останній гетьман Гетьманщини (1750–1764)" },
+            { front: "Хмельницький Юрій", back: "Син Богдана, гетьман 1657–1665" },
+            { front: "Іван Самойлович", back: "Гетьман 1671–1687, очолював козаків в період Руїни" },
+            { front: "Іван Виговський", back: "Гетьман 1657–1659, укладав угоди з поляка��и" },
+            { front: "Дмитро Вишневецький", back: "Байда, засновник Запорозької Січі 1556 р." },
+            
+            // Діячі з PDF
+            { front: "Василь-Костянтин Острозький", back: "1526–1608. Руський князь, магнат, засновник Острозької академії, сенатор Речі Посполитої, меценат православ'я." },
+            { front: "Петро Конашевич-Сагайдачний", back: "1570–1622. Гетьман реєстрового козацтва, кошовий отаман Запорозької Січі, засновник козацького флоту, меценат Київського братства." },
+            { front: "Петро Могила", back: "1596–1647. Митрополит Київський, реформатор православної церкви й освіти, засновник Києво-Могилянської колегії (1632), автор «Требника»." },
+            { front: "Богдан Хмельницький", back: "1595–1657. Гетьман, провідник Національно-визвольної війни 1648–1657, творець Української козацької держави." },
+            { front: "Петро Дорошенко", back: "1627–1698. Гетьман Правобережної України (1665–1676), учасник доби Руїни, творець найманого війська сердюків." },
+            { front: "Іван Мазепа", back: "1639–1709. Гетьман Лівобережної та Наддніпрянської України (1687–1709), меценат культури й освіти, союзник Карла XII." },
+            { front: "Кирило Розумовський", back: "1728–1803. Останній гетьман України, прагнув автономії Гетьманщини, здійснював адміністративні реформи." },
+            { front: "Григорій Сковорода", back: "1722–1794. Філософ, поет, педагог, «український Сократ», автор «Байок Харківських» та «Саду божественних пісень»." },
+            { front: "Іван Котляревський", back: "1769–1838. Засновник нової української літератури, автор «Енеїди», «Наталки Полтавки», «Москаля-чарівника»." },
+            { front: "Тарас Шевченко", back: "1814–1861. Поет, художник, класик української літератури, учасник Кирило-Мефодіївського братства, автор «Кобзаря» (1840)." },
+            { front: "Микола Костомаров", back: "1817–1885. Історик, етнограф, співзасновник Кирило-Мефодіївського братства, провів решту життя у Петербурзі після арешту 1847 р." },
+            { front: "Пантелеймон Куліш", back: "1819–1897. Письменник, мовознавець, перекладач Біблії, автор першого українського історичного роману «Чорна рада»." },
+            { front: "Маркіян Шашкевич", back: "1811–1843. «Будитель» Галичини, священник УГКЦ, очільник «Руської трійці», ініціатор альманаху «Русалка Дністровая» (1837)." },
+            { front: "Володимир Антонович", back: "1834–1908. Видатний історик, археолог, etнограф, співорганізатор Київської Громади, професор Київського університету." },
+            { front: "Михайло Драгоманов", back: "1841–1895. Засновник українського соціалізму, публіцист, організатор «Старої громади», емігрував до Женеви, дядько Лесі Українки." },
+            { front: "Павло Чубинський", back: "1839–1884. Етнолог, фольклорист, автор тексту гімну України «Ще не вмерла України...»." },
+            { front: "Ісмаїл Гаспринський", back: "1851–1914. Кримськотатарський просвітитель, засновник пантюркізму, модернізатор ісламської культури, заклав основи сучасної турецької мови." },
+            { front: "Іван Франко", back: "1856–1916. Видатний поет, прозаїк, науковець, співзасновник РУРП, доктор філософії, член «Просвіти», редактор газет «Народ», «Хлібороб»." },
+            { front: "Агатангел Кримський", back: "1871–1942. Вчений-поліглот (60 мов), один із засновників Академії наук України, жертва сталінського терору." },
+            { front: "Леся Українка", back: "1871–1913. Письменниця (справжнє ім'я – Лариса Косач), співзасновниця «Плеяди», племінниця Драгоманова, активна учасниця жіночого руху." },
+            { front: "Михайло Вербицький", back: "1815–1870. Композитор, диригент, священник УГКЦ, автор музики гімну України «Ще не вмерла Україна»." },
+            { front: "Соломія Крушельницька", back: "1872–1952. Видатна оперна співачка, визнана найвидатнішою співачкою світу, партнерша Карузо, Шаляпіна." },
+            { front: "Микола Лисенко", back: "1842–1912. Композитор, піаніст, збирач фольклору, автор опер «Тарас Бульба», «Наталка Полтавка», музики «Вічного революціонера»." },
+            { front: "Микола Міхновський", back: "1873–1924. Ідеолог українського самостійництва, засновник Української народної партії, автор «Самостійна Україна», розробник проекту Конституції." },
+            { front: "Андрей Шептицький", back: "1865–1944. Митрополит УГКЦ, засновник Національного музею у Львові, захищав євреїв від Голокосту, визнаний Праведником Світу." },
+            { front: "Кость Левицький", back: "1859–1941. Провідний політик Галичини, співзасновник УНДП, голова державного секретаріату ЗУНР." },
+            { front: "Михайло Грушевський", back: "1866–1934. Видатний історик, голова Центральної Ради УНР, президент УНР у 1918 р., автор понад 2000 наукових праць." },
+            { front: "Дмитро Донцов", back: "1883–1973. Головний ідеолог українського інтегрального націоналізму, один з перших керівників Союзу визволення України." },
+            { front: "Володимир Винниченко", back: "1880–1951. Голова першого уряду УЦР (Генерального секретаріату), співавтор чотирьох Універсалів УЦР, письменник і драматург." },
+            { front: "Павло Скоропадський", back: "1873–1945. Гетьман Української Держави (1918), офіцер царської армії, ідеолог монархічного гетьманського руху." },
+            { front: "Євген Петрушевич", back: "1863–1940. Президент і Диктатор ЗУНР, провідний правник і політик Галичини першої половини ХХ ст." },
+            { front: "Симон Петлюра", back: "1879–1926. Головний отаман військ УНР, голова Директорії УНР, борець за незалежність України." },
+            { front: "Нестор Махно", back: "1888–1934. Командувач Революційної повстанської армії України, анархіст, тактик партизанської війни 1918–1921." },
+            { front: "Володимир Вернадський", back: "1863–1945. Засновник геохімії, біогеохімії, вчення про біосферу й ноосферу, перший голова-президент Академії наук України." },
+            { front: "Олександр Довженко", back: "1894–1956. Класик світового кінематографа, режисер фільмів «Арсенал», «Земля», «Звенигора»." },
+            { front: "Євген Коновалець", back: "1891–1938. Командир Січових Стрільців, перший голова ОУН, убитий радянським агентом у Роттердамі 1938 р." },
+            { front: "Августин Волошин", back: "1874–1945. Президент Карпатської України (1939), греко-католицький священник, Герой України посмертно." },
+            { front: "Степан Бандера", back: "1909–1959. Голова Проводу ОУН-Б, ідеолог українського націоналістичного руху, прихильник незалежної України." },
+            { front: "Роман Шухевич", back: "1907–1950. Головнокомандувач УПА, голова УГВР, Герой України посмертно, борець за незалежність." },
+            { front: "Йосип Сліпий", back: "1892–1984. Верховний архієпископ УГКЦ (з 1963), кардинал, підтримав Акт відновлення Української держави." },
+            { front: "Левко Лук'яненко", back: "1928–2018. Автор Акту незалежності України, співзасновник Гельсінської групи, провів 25 років у таборах, Герой України." },
+            { front: "Василь Стус", back: "1938–1985. Поет, правозахисник, дисидент, загинув у таборі, Герой України посмертно, символ боротьби з радянською диктатурою." },
+            { front: "Петро Григоренко", back: "1907–1987. Генерал-правозахисник, захисник кримських татар, засновник Гельсінської групи, переслідувався радянським режимом." },
+            { front: "В'ячеслав Чорновіл", back: "1937–1999. Дисидент, публіцист, провідник демократичного руху кінця 80-х–90-х, Герой України посмертно, кандидат у Президенти 1991." },
+            { front: "Сергій Параджанов", back: "1924–1990. Кінорежисер «українського поетичного кіно», зняв «Тіні забутих предків» (1965)." },
+            { front: "Іван Миколайчук", back: "1941–1987. Актор і режисер, зіграв головну роль у «Тінях забутих предків», лауреат Шевченківської премії посмертно." },
+            { front: "Олесь Гончар", back: "1918–1995. Письменник, голова Спілки письменників України, академік НАН, Герой України, автор роману «Собор»." },
+            { front: "Леонід Кравчук", back: "1934–2022. Перший Президент незалежної України (1991–1994)." },
+            { front: "Леонід Кучма", back: "1938. Другий Президент України (1994–2005), прем'єр-міністр 1992–1993." },
+            { front: "Віктор Ющенко", back: "1954. Третій Президент України (2005–2010), прийшов до влади після Помаранчевої революції, сприяв автокефалії ПЦУ." },
+            { front: "Любомир Гузар", back: "1933–2017. Предстоятель УГКЦ, верховний архієпископ Львівський, кардинал." },
+            { front: "Петро Порошенко", back: "1965. П'ятий Президент України (2014–2019), припинив активну агресію на Донбасі, здобув безвіз з ЄС, сприяв автокефалії ПЦУ." },
+            { front: "Василь Симоненко", back: "1935–1963. Поет-шістдесятник, автор «Тиші і грому», вірш «Лебеді материнства» присвятив сину." },
+            { front: "Іван Дзюба", back: "1931–2022. Літературознавець, дисидент, другий Міністр культури України, академік НАН, Герой України." },
+
+            // Події
+            { front: "Хрещення Русі", back: "988 р. – князь Володимир Великий прийняв християнство" },
+            { front: "Монгольська навала", back: "1240 р. – Батий розгромив Київ, татаро-монгольське ярмо" },
+            { front: "Коліївщина", back: "1768 р. – гайдамацьке повстання, опір полякам" },
+            { front: "Полтавська битва", back: "1709 р. – Петро I переміг Мазепу та шведів" },
+            { front: "Люблінська унія", back: "1569 р. – утворення Речі Посполитої, приєднання України" },
+            { front: "Переяславська рада", back: "1654 р. – козацька присяга московському царю" },
+            { front: "Андрусівське перемир'я", back: "1667 р. – визнання російського панування на лівобережній Україні" },
+            { front: "Третій розділ Польщі", back: "1795 р. – кінець Гетьманщини, поділ українських земель" },
+            { front: "Акт незалежності України", back: "24 серпня 1991 р. – проголошена незалежність України" },
+            { front: "Чорнобильська аварія", back: "26 квітня 1986 р. – найбільша ядерна катастрофа" },
+            { front: "Анек��ія Криму", back: "Березень 2014 р. – Росія анексувала Крим" },
+            { front: "Вибухнула Донецька війна", back: "Квітень 2014 р. – початок гібридної війни на Донбасі" },
+            { front: "Повномасштабна російська агресія", back: "24 лютого 2022 р. – вторгнення Росії в Україну" }
+        ];
+
+        // ============== ПИТАННЯ (60+) ==============
+        const allQuestions = [
+            // Період 1: Давня історія
+            { period: 1, question: "Яка культура розвивалася на території України IV–II тис. до н.e.?", options: ["Трипільська", "Мінойська", "Мікенська", "Хеттська"], correct: 0, explanation: "Трипільська культура – висока землеробська цивілізація з унікальною архітектурою." },
+            { period: 1, question: "Які племена населяли південні землі України у VII–III ст. до н.e.?", options: ["Готи", "Скіфи", "Аланів", "Авари"], correct: 1, explanation: "Скіфи – легендарний кочовий народ із хорошо розвинутою культурою." },
+            { period: 1, question: "Коли приблизно з'явилися люди сучасного типу на території України?", options: ["400 тис. років тому", "40 тис. років тому", "4 тис. років тому", "400 років тому"], correct: 1, explanation: "Кроманьйонці появилися близько 40 тисяч років тому." },
+            { period: 1, question: "Яким народом була заснована Ольвія?", options: ["Фінікійцями", "Греками", "Етрусками", "Персами"], correct: 1, explanation: "Ольвія – давньогрецька колонія у гирлі Дніпра." },
+            { period: 1, question: "Які причини спричинили занепад Скіфської держави?", options: ["Римське завоювання", "Навалу сарматів", "Грецька інвазія", "Внутрішні конфлікти"], correct: 1, explanation: "Сармати витиснили скіфів зі степів у II ст. до н.e." },
+            { period: 1, question: "Яка культура розвивалась у бронзову епоху?", options: ["Черняхівська", "Абашевська", "Трипільська", "Зарубинецька"], correct: 1, explanation: "Абашевська культура відома металургією й поховальною обрядовістю." },
+            { period: 1, question: "Коли закінчилась льодовикова доба на території України?", options: ["50 тис. років тому", "10 тис. років тому", "100 тис. років тому", "5 тис. років тому"], correct: 1, explanation: "Близько 10 тисяч років тому починається новий період." },
+            { period: 1, question: "Де розташовувалися головні поселення Трипільської культури?", options: ["На Західному Бугу", "По берегах Дніпра", "На території Молдавії", "У Криму"], correct: 1, explanation: "Трипільські поселення були розташовані по Дніпру й його притокам." },
+            { period: 1, question: "Яка технологія виробництва була характерна для Трипільської культури?", options: ["Полювання", "Вирощування зернових", "Рибальство", "Скотарство"], correct: 1, explanation: "Трипільці були землеробами, які вирощували ячмінь та пшеницю." },
+            { period: 1, question: "Як змінювався клімат від льодовикової епохи?", options: ["З теплого на холодний", "З холодного на теплий", "Залишався сталим", "Коливався постійно"], correct: 1, explanation: "Клімат змінювався з холодного на теплий, сприяючи розселенню." },
+            { period: 1, question: "Як називається найдавніша відома археологічна культура на теренах України?", options: ["Черняхівська", "Трипільська", "Зарубинецька", "Скіфська"], correct: 1, explanation: "Трипільська культура (IV–III тис. до н. е.) – одна з найдавніших на теренах сучасної України." },
+            { period: 1, question: "Які племена населяли степи України у VII–III ст. до н. е.?", options: ["Слов'яни", "Скіфи", "Сармати", "Готи"], correct: 1, explanation: "Скіфи – іраномовні кочові племена, що панували у Північному Причорномор'ї." },
+            { period: 1, question: "Яке грецьке місто-колонія було засноване у Криму?", options: ["Херсонес", "Карфаген", "Мілет", "Пантікапей"], correct: 0, explanation: "Херсонес (поблизу сучасного Севастополя) – важливий центр античної культури." },
+            { period: 1, question: "Коли приблизно відбулося Велике переселення народів?", options: ["I–II ст. н. е.", "IV–VII ст. н. е.", "IX–X ст. н. е.", "II–III ст. до н. е."], correct: 1, explanation: "IV–VII ст. – переміщення гунів, готів, аварів через терени України." },
+            { period: 1, question: "Яка культура передувала слов'янській на теренах Лісостепової України?", options: ["Зарубинецька", "Черняхівська", "Пізньоскіфська", "Сарматська"], correct: 1, explanation: "Черняхівська культура (II–IV ст. н. е.) пов'язана з готами й пізніми слов'янами." },
+            { period: 1, question: "Де виникли перші протодержавні утворення на теренах сучасної України?", options: ["На Поліссі", "У Північному Причорномор'ї", "У Карпатах", "На Слобожанщині"], correct: 1, explanation: "Скіфське царство та Боспорське царство виникли в Північному Причорномор'ї." },
+            { period: 1, question: "Яке плем'я заснувало місто Київ, за літописом?", options: ["Деревляни", "Поляни", "Сіверяни", "Волиняни"], correct: 1, explanation: "За 'Повістю минулих літ', Київ заснували полянські князі Кий, Щек і Хорив." },
+            { period: 1, question: "Яким богом грому й блискавки поклонялися давні слов'яни?", options: ["Велес", "Перун", "Сварог", "Дажбог"], correct: 1, explanation: "Перун – головний бог у пантеоні давніх слов'ян, бог грому та блискавки." },
+            { period: 1, question: "Яке Боспорське царство існувало у Причорномор'ї?", options: ["Скіфське", "Пантікапейське", "Сарматське", "Херсонеське"], correct: 1, explanation: "Боспорське (Пантікапейське) царство – елліністична держава у Криму та на Кубані." },
+            { period: 1, question: "Що таке Трипільські 'протоміста'?", options: ["Укріплені фортеці", "Великі поселення до 15 тис. жителів", "Торговельні ярмарки", "Релігійні центри"], correct: 1, explanation: "Трипільські поселення площею до 400 га є одними з найбільших у тогочасному світі." },
+            { period: 1, question: "Яким шляхом розселялися праслов'яни по території України?", options: ["Із заходу на схід", "З півночі на південь", "Із заходу на схід і з півночі на південь", "Зі сходу на захід"], correct: 2, explanation: "Праслов'яни розселялися переважно зі Заходу й Центральної Європи у різних напрямках." },
+            { period: 1, question: "Коли з'явилися перші стоянки людини на теренах України?", options: ["Близько 1 млн р. тому", "Близько 30 тис. р. тому", "Близько 5 тис. р. тому", "Близько 150 тис. р. тому"], correct: 0, explanation: "Найдавніші стоянки (Королеве) датуються близько 1 млн років тому." },
+            { period: 1, question: "Яка характерна риса Трипільських будинків?", options: ["Кам'яні замки", "Глинобитні двоповерхові будівлі", "Землянки", "Намети з шкір"], correct: 1, explanation: "Трипільці будували великі глинобитні будинки, іноді двоповерхові." },
+            { period: 1, question: "Яку роль відігравав Херсонес у відносинах з Руссю?", options: ["Ворожу – постійно воював", "Культурну й торговельну – посередник із Візантією", "Нейтральну – не контактував", "Тільки військового союзника"], correct: 1, explanation: "Херсонес був важливим посередником між Руссю та Візантією в торгівлі й поширенні культури." },
+
+            // Період 2: Київська Русь
+            { period: 2, question: "У якому році відбулося хрещення Русі?", options: ["1019 р.", "988 р.", "882 р.", "1036 р."], correct: 1, explanation: "988 р. – князь Володимир Великий хрестив Русь." },
+            { period: 2, question: "Хто був засновником Київської Русі?", options: ["Ігор", "Олег Віщий", "Святослав", "Ольга"], correct: 1, explanation: "Олег Віщий об'єднав Новгород й Київ у 882 р." },
+            { period: 2, question: "Хто був автором 'Повчання дітям'?", options: ["Ярослав Мудрий", "Володимир Мономах", "Олег Віщий", "Святослав"], correct: 1, explanation: "Володимир Мономах – князь Київський, автор відомого твору." },
+            { period: 2, question: "Коли почалась феодальна роздробленість?", options: ["1038 р.", "1054 р.", "1115 р.", "1185 р."], correct: 1, explanation: "1054 р. – після смерті Ярослава Мудрого почалась роздробленість." },
+            { period: 2, question: "Яку книгу видав Ярослав Мудрий?", options: ["Правда Ярослава", "Руська Правда", "Русько-варязька угода", "Княжий устав"], correct: 1, explanation: "Руська Правда – перший писаний закон Київської Русі." },
+            { period: 2, question: "Яка була столиця Київської Русі?", options: ["Новгород", "Київ", "Полоцьк", "Володимир"], correct: 1, explanation: "Київ став столицею після об'єднання Олегом." },
+            { period: 2, question: "Коли був похід Олега на Царгород?", options: ["912 р.", "907 р.", "965 р.", "1019 р."], correct: 1, explanation: "907 р. – Олег пішов на Константинопіль й укладив договір." },
+            { period: 2, question: "Хто була перша христеанка на Русі?", options: ["Ядвіга", "Ольга", "Ярославна", "Теодора"], correct: 1, explanation: "Ольга – княгиня Київська, одна з перших християн." },
+            { period: 2, question: "Яка релігія була офіційно прийнята Київською Руссю?", options: ["Католицизм", "Православне християнство", "Ісламізм", "Юдаїзм"], correct: 1, explanation: "Православне християнство мало великий культурний вплив." },
+            { period: 2, question: "Як називалась головна торговельна дорога?", options: ["Шовковий шлях", "З Варяг у Греки", "Беріингів міст", "Кримський шлях"], correct: 1, explanation: "'З Варяг у Греки' з'єднувала Балтику й Чорне море." },
+            { period: 2, question: "Коли монголи зруйнували Київ?", options: ["1223 р.", "1237 р.", "1240 р.", "1256 р."], correct: 2, explanation: "1240 р. – хан Батий зруйнував Київ під час монгольської навали." },
+            { period: 2, question: "Яка битва зупинила монгольський рух на захід у 1223 р.?", options: ["Битва на Калці", "Битва на Ворсклі", "Битва на Синіх Водах", "Битва під Лєгніцею"], correct: 0, explanation: "Битва на річці Калці 1223 р. – перше зіткнення Русі з монголами." },
+            { period: 2, question: "Що побудував Ярослав Мудрий у Києві?", options: ["Десятинну церкву", "Собор Святої Софії", "Золоті ворота і Собор Святої Софії", "Успенський собор"], correct: 2, explanation: "Ярослав збудував Золоті ворота та Собор Святої Софії – символи могутності Русі." },
+            { period: 2, question: "Хто написав 'Слово о полку Ігоревім'?", options: ["Нестор Літописець", "Невідомий автор", "Ярослав Мудрий", "Іларіон"], correct: 1, explanation: "Автор 'Слова о полку Ігоревім' невідомий; твір датують кінцем XII ст." },
+            { period: 2, question: "Яку роль відігравало вічe у Київській Русі?", options: ["Виконавчий орган", "Народні збори для вирішення важливих питань", "Суд", "Релігійний собор"], correct: 1, explanation: "Віче – народні збори, що мали право обирати й виганяти князів." },
+            { period: 2, question: "Коли правив Ярослав Мудрий?", options: ["980–1015", "1019–1054", "1054–1093", "1113–1125"], correct: 1, explanation: "Ярослав Мудрий правив Київською Руссю з 1019 по 1054 р." },
+            { period: 2, question: "Хто з київських князів розгромив Хозарський каганат?", options: ["Олег", "Ігор", "Святослав", "Володимир"], correct: 2, explanation: "Святослав Ігорович у 965 р. знищив Хозарський каганат." },
+
+            // Період 3: Галицько-Волинське князівство
+            { period: 3, question: "Коли було засновано Галицько-Волинське князівство?", options: ["1240 р.", "1199 р.", "1340 р.", "1385 р."], correct: 1, explanation: "1199 р. – Роман Мстиславич об'єднав Галичину й Волинь." },
+            { period: 3, question: "Коли була коронація Данила Галицького?", options: ["1248 р.", "1253 р.", "1260 р.", "1270 р."], correct: 1, explanation: "1253 р. – Папа Інокентій IV коронував Данила королем." },
+            { period: 3, question: "Хто був засновником Галицько-Волинського князівства?", options: ["Данило Галицький", "Роман Мстиславич", "Василько Володимирич", "Ярослав Осмомисл"], correct: 1, explanation: "Роман Мстиславич – засновник держави у 1199 р." },
+            { period: 3, question: "Яке було головне місто?", options: ["Львів", "Галич", "Володимир", "Холм"], correct: 1, explanation: "Галич був головним містом й культурним центром." },
+            { period: 3, question: "Як Данило захищав землі від монголів?", options: ["Союзом з Литвою", "Союзом з Угорщиною й Польщею", "Союзом з Римом", "Союзом з Ордою"], correct: 1, explanation: "Данило укладав союзи з сусідніми європейськими державами." },
+            { period: 3, question: "Коли князівство було поглинуто Литвою?", options: ["XV ст.", "XIV ст.", "XIII ст.", "XVI ст."], correct: 1, explanation: "XIV ст. – князівство вже знаходилось під впливом Литви." },
+            { period: 3, question: "Яка роль мала Церква?", options: ["Тільки релігійна", "Політична й культурна", "Економічна", "Військова"], correct: 1, explanation: "Церква мала великий політичний й культурний вплив." },
+            { period: 3, question: "На яких землях розташовувалось князівство?", options: ["Східних", "Західних", "Південних", "Північних"], correct: 1, explanation: "На західних українських землях – Галичина й Волинь." },
+            { period: 3, question: "Коли закінчилось князівство?", options: ["XV ст.", "XIV ст.", "XIII ст.", "XVI ст."], correct: 1, explanation: "XIV ст. – князівство було поглинуто Великим князівством Литовським." },
+            { period: 3, question: "Яка була культурна спадщина?", options: ["Тільки літопис", "Літопис й архітектура", "Тільки архітектура", "Тільки іконопис"], correct: 1, explanation: "Багата спадщина: літопис, архітектура, іконопис." },
+            { period: 3, question: "Хто такий Ярослав Осмомисл?", options: ["Засновник Львова", "Галицький князь, відомий мудрістю й силою", "Перший король Русі", "Полководець проти монголів"], correct: 1, explanation: "Ярослав Осмомисл (1153–1187) – видатний галицький князь, розширив і зміцнив Галичину." },
+            { period: 3, question: "Яке місто заснував Данило Галицький?", options: ["Галич", "Холм", "Львів", "Перемишль"], correct: 2, explanation: "Львів заснований Данилом Галицьким близько 1256 р., названий на честь сина Лева." },
+            { period: 3, question: "Де відбулась вирішальна битва Данила з монголами у 1245 р.?", options: ["Під Галичем", "Під Ярославом", "На Сині Водах", "Під Холмом"], correct: 1, explanation: "Битва під Ярославом 1245 р. – Данило об'єднав князівство після розгрому суперників." },
+            { period: 3, question: "Яку роль відігравало боярство в Галицько-Волинському князівстві?", options: ["Покірно служило князю", "Мало значний вплив і нерідко протистояло князю", "Не мало жодного впливу", "Управляло церквою"], correct: 1, explanation: "Галицьке боярство було особливо сильним і неодноразово обмежувало княжу владу." },
+            { period: 3, question: "Яка важлива пам'ятка літератури збереглась від Галицько-Волинського князівства?", options: ["Слово о полку Ігоревім", "Галицько-Волинський літопис", "Руська Правда", "Повчання дітям"], correct: 1, explanation: "Галицько-Волинський літопис – важливе джерело з XIII–XIV ст." },
+            { period: 3, question: "Який зовнішній чинник найбільше впливав на долю князівства у XIII ст.?", options: ["Польська агресія", "Монгольська навала", "Угорська агресія", "Литовська експансія"], correct: 1, explanation: "Монгольська навала 1241 р. завдала руйнівного удару, і князівство тривалий час виплачувало данину Орді." },
+
+            // Період 4: Литовсько-польський період
+            { period: 4, question: "Люблінська унія приєднала Україну до якої держави?", options: ["Литви", "Речі Посполитої", "Австрії", "Москви"], correct: 1, explanation: "1569 р. – Люблінська унія утворила Річ Посполиту." },
+            { period: 4, question: "Коли була Городельська унія?", options: ["1385 р.", "1413 р.", "1492 р.", "1569 р."], correct: 1, explanation: "1413 р. – встановлена рівноправність шляхти." },
+            { period: 4, question: "Коли вперше згадуються козаки?", options: ["1556 р.", "1492 р.", "1520 р.", "1470 р."], correct: 1, explanation: "1492 р. – перша письмова згадка про козаків." },
+            { period: 4, question: "Яка була головна причина утворення Речі Посполитої?", options: ["Завоювання", "Союз проти Росії й Туреччини", "Турецька навала", "Релігійна реформа"], correct: 1, explanation: "Союз для спільної безпеки й боротьби проти загроз." },
+            { period: 4, question: "Як поділялись землі в Речі Посполитій?", options: ["Південні за Польщею", "Західні за Польщею, східні за Литвою", "Все за Литвою", "Все за Польщею"], correct: 1, explanation: "Після Люблінської унії українські землі перейшли під Польщу." },
+            { period: 4, question: "Коли була Кревська унія?", options: ["1413 р.", "1385 р.", "1492 р.", "1569 р."], correct: 1, explanation: "1385 р. – об'єднала Литву й Польщу в особистій унії." },
+            { period: 4, question: "Яка роль козаків у литовсько-польський період?", options: ["Купці", "Захисники кордонів від татар", "Землероби", "Священнослужителі"], correct: 1, explanation: "Козаки захищали південні кордони від татарських набігів." },
+            { period: 4, question: "Яка система управління була в Речі Посполитій?", options: ["Централізована монархія", "Воєводства під шляхтою", "Теократична республіка", "Абсолютна монархія"], correct: 1, explanation: "Воєводства керувалися польською шляхтою, яка мала широкі привілеї." },
+            { period: 4, question: "Яка релігія переважала в польській частині?", options: ["Православ'я", "Католицизм", "Протестантизм", "Юдаїзм"], correct: 1, explanation: "Католицизм був офіційною релігією польської знаті." },
+            { period: 4, question: "Яка була економічна основа в Речі Посполитій?", options: ["Капіталізм", "Феодальна панщина", "Торгівля", "Ремесло"], correct: 1, explanation: "Феодальна панщина зміцнилась після Люблінської унії." },
+            { period: 4, question: "Що таке Берестейська церковна унія 1596 р.?", options: ["Об'єднання православних церков", "Об'єднання православної й католицької церков в уніатську", "Розрив із Константинополем", "Прийняття лютеранства"], correct: 1, explanation: "Берестейська унія 1596 р. – утворила Греко-католицьку (уніатську) церкву." },
+            { period: 4, question: "Як називались братства, що захищали православ'я?", options: ["Козацькі ради", "Православні братства", "Церковні ордени", "Монастирські спілки"], correct: 1, explanation: "Православні братства – громадські організації, що боронили православну віру й культуру." },
+            { period: 4, question: "Яка битва проти татар прославила польсько-литовське військо у 1362 р.?", options: ["Битва під Оршею", "Битва на Синіх Водах", "Грюнвальдська битва", "Битва під Ворсклою"], correct: 1, explanation: "Битва на Синіх Водах 1362 р. – Литва розгромила татар і приєднала Поділля та Київщину." },
+            { period: 4, question: "Який відомий культурний заклад заснований у Львові у 1586 р.?", options: ["Острозька академія", "Львівське братство та школа", "Києво-Могилянська колегія", "Замойська академія"], correct: 1, explanation: "Львівське Успенське братство та братська школа – важливі центри освіти й культури." },
+            { period: 4, question: "Яка роль Острозької академії?", options: ["Виключно релігійна освіта", "Перший вищий навчальний заклад на Русі–Україні", "Козацька військова школа", "Польський університет"], correct: 1, explanation: "Острозька академія (1576) – перший православний вищий навчальний заклад на теренах України." },
+
+            // Період 5: Козацька доба
+            { period: 5, question: "Яке число заснування Запорозької Січі?", options: ["1556 р.", "1548 р.", "1572 р.", "1540 р."], correct: 0, explanation: "1556 р. – Дмитро Вишневецький засновує Січ." },
+            { period: 5, question: "Яка була головна організація управління на Січі?", options: ["Рада старшин", "Козацька рада (Коло)", "Гетьманська канцелярія", "Полкове зібрання"], correct: 1, explanation: "Козацька рада – вищий орган влади, загальні збори всіх козаків." },
+            { period: 5, question: "Хто був засновником Запорозької Січі?", options: ["Хмельницький", "Дмитро Вишневецький (Байда)", "Сагайдачний", "Сірко"], correct: 1, explanation: "Дмитро Вишневецький (Байда) – засновник Запорозької Січі близько 1556 р." },
+            { period: 5, question: "Яка найважливіша перемога початку повстання Хмельницького?", options: ["Під Корсунем", "Під Батогом", "Під Жовтими Водами", "Під Берестечком"], correct: 2, explanation: "Битва під Жовтими Водами (1648) – перша велика перемога Хмельницького." },
+            { period: 5, question: "Коли ліквідовано Запорозьку Січ?", options: ["1709 р.", "1775 р.", "1800 р.", "1812 р."], correct: 1, explanation: "1775 р. – Катерина II знищила Запорозьку Січ." },
+            { period: 5, question: "Як називається період воєнних конфліктів і розколу Гетьманщини?", options: ["Золоте століття", "Руїна", "Смута", "Лихоліття"], correct: 1, explanation: "Руїна (1657–1686) – жорстока боротьба за владу після смерті Хмельницького." },
+            { period: 5, question: "Скільки козаків налічувалось у Запорозькій Січі у розквіт?", options: ["5 000", "10 000", "20–50 тисяч", "100 000"], correct: 2, explanation: "У розквіті Січ мала близько 20–50 тисяч козаків." },
+            { period: 5, question: "Яка роль голоти в козацькому суспільстві?", options: ["Привілейована старшина", "Рядові козаки без землі й привілеїв", "Тільки полководці", "Не існувала"], correct: 1, explanation: "Голота – незаможні козаки без власності та привілеїв." },
+            { period: 5, question: "Коли відбулась Національно-визвольна війна під проводом Хмельницького?", options: ["1640–1650", "1648–1657", "1660–1670", "1672–1680"], correct: 1, explanation: "1648–1657 рр. – Хмельниччина, Національно-визвольна війна українського народу." },
+            { period: 5, question: "Яка угода 1654 р. пов'язала Гетьманщину з Московським царством?", options: ["Андрусівське перемир'я", "Переяславська угода", "Бахчисарайський мир", "Білоцерківський мир"], correct: 1, explanation: "Переяславська рада 1654 р. – союз Гетьманщини й Московського царства, спірний щодо умов." },
+            { period: 5, question: "Що таке реєстрове козацтво?", options: ["Всі козаки Запорожжя", "Козаки, що перебували на державній службі Речі Посполитої", "Козаки на службі у гетьмана", "Козаки, що мали землю"], correct: 1, explanation: "Реєстровці – офіційно визнані козаки на службі польської корони з платнею." },
+            { period: 5, question: "Що таке Гетьманщина?", options: ["Інша назва Запорозької Січі", "Козацька держава на Лівобережній Україні", "Польська провінція", "Московська губернія"], correct: 1, explanation: "Гетьманщина – козацька держава, що виникла під час Хмельниччини на Лівобережжі." },
+            { period: 5, question: "Яка битва 1709 р. змінила долю Гетьманщини?", options: ["Битва під Батогом", "Полтавська битва", "Битва під Корсунем", "Битва на Жовтих Водах"], correct: 1, explanation: "Полтавська битва 1709 р. – перемога Петра I над Карлом XII та Мазепою, кінець незалежної Гетьманщини." },
+            { period: 5, question: "Хто такий Іван Мазепа?", options: ["Засновник Січі", "Гетьман, що уклав союз зі Швецією проти Петра I", "Лідер Руїни", "Видатний козацький поет"], correct: 1, explanation: "Іван Мазепа (1687–1709) – гетьман Лівобережжя, уклав союз з Карлом XII у спробі звільнити Україну від Москви." },
+            { period: 5, question: "Яка битва козаків відбулась у 1651 р. і завершилась поразкою?", options: ["Під Жовтими Водами", "Під Батогом", "Під Берестечком", "Під Корсунем"], correct: 2, explanation: "Битва під Берестечком 1651 р. – важка поразка козаків через зраду кримського хана." },
+            { period: 5, question: "Хто такий Петро Сагайдачний?", options: ["Козацький гетьман, меценат культури й освіти", "Засновник Запорозької Січі", "Лідер антипольських повстань", "Гетьман Лівобережжя"], correct: 0, explanation: "Петро Конашевич-Сагайдачний – гетьман Війська Запорозького, меценат Київського братства." },
+
+            // Період 6: Російська империя
+            { period: 6, question: "Коли скасоване кріпацтво в Російській імперії?", options: ["1830 р.", "1861 р.", "1890 р.", "1905 р."], correct: 1, explanation: "1861 р. – Олександр II скасував кріпосне право." },
+            { period: 6, question: "Коли ліквідована посада гетьмана і Гетьманщина?", options: ["1764 р.", "1775 р.", "1791 р.", "1800 р."], correct: 0, explanation: "1764 р. – Катерина II ліквідувала посаду гетьмана Лівобережної України." },
+            { period: 6, question: "Яка була головна економічна система в Україні під Росією?", options: ["Вільні громади", "Приватна власність", "Кріпацтво", "Комунальні господарства"], correct: 2, explanation: "Кріпацтво поширилось на Лівобережну Україну і тривало до 1861 р." },
+            { period: 6, question: "Яка основна тенденція щодо України в Російській імперії?", options: ["Набирала автономії", "Втрачала самостійність і русифікувалась", "Залишалась незмінною", "Стала незалежною"], correct: 1, explanation: "Україна поступово втрачала автономію, мова й культура пригнічувались." },
+            { period: 6, question: "Яка була головна геополітична мета Росії на півдні?", options: ["Релігійна місія", "Контроль Чорного моря і виходу до теплих морів", "Торгівля з Китаєм", "Захист козаків"], correct: 1, explanation: "Росія вела постійні війни з Туреччиною за контроль над Чорним морем і Кримом." },
+            { period: 6, question: "Коли активно розвивалась промисловість України?", options: ["Початок XIX ст.", "Середина XVIII ст.", "Друга половина XIX ст.", "Початок XVIII ст."], correct: 2, explanation: "Особливо активно промисловість (вугілля, метал, цукор) розвивалась у другій половині XIX ст." },
+            { period: 6, question: "Як змінювалась система освіти в Україні під Росією?", options: ["Розвивалась вільно", "Була заборонена", "Русифікована, українська мова витіснялась", "Залишалась незмінною"], correct: 2, explanation: "Русифікація: Емський указ 1876 р. забороняв вживання української мови." },
+            { period: 6, question: "Як розвивався робітничий рух в Україні наприкінці XIX ст.?", options: ["Не існував", "Слабко", "Активно, особливо на Донбасі", "Був повністю заборонений"], correct: 2, explanation: "Активний розвиток страйкового руху у 1890-х–1900-х рр. на промислових підприємствах." },
+            { period: 6, question: "Чи мала Україна офіційну автономію в Російській імперії?", options: ["Так, з 1800 р.", "Так, з 1905 р.", "Так, до 1764 р.", "Ніколи не мала"], correct: 2, explanation: "Гетьманщина мала обмежену автономію до 1764 р., після – повна ліквідація." },
+            { period: 6, question: "Яке значення мав Емський указ 1876 р.?", options: ["Дозволяв видання книг українською", "Забороняв ввезення й видання книг українською мовою", "Надавав автономію Малоросії", "Стосувався тільки церкви"], correct: 1, explanation: "Емський указ фактично забороняв українські публікації та публічне використання мови." },
+            { period: 6, question: "Хто такий Тарас Шевченко?", options: ["Козацький гетьман", "Видатний поет і художник, символ національного відродження", "Революційний лідер 1848 р.", "Засновник Харківського університету"], correct: 1, explanation: "Тарас Шевченко (1814–1861) – геніальний поет, художник, символ боротьби за волю України." },
+            { period: 6, question: "Що таке Кирило-Мефодіївське братство?", options: ["Церковна організація", "Таємне товариство за соціальне й національне визволення України", "Польська організація", "Козацьке братство"], correct: 1, explanation: "Кирило-Мефодіївське братство (1845–1847) – перша українська політична організація нового часу." },
+            { period: 6, question: "Що таке 'Просвіта'?", options: ["Московська газета", "Українські культурно-освітні товариства", "Польська партія", "Релігійний орден"], correct: 1, explanation: "'Просвіта' – мережа товариств для розвитку освіти та культури на рідній мові." },
+            { period: 6, question: "Яка перша українська політична партія заснована у 1900 р.?", options: ["Українська соціал-демократична партія", "Революційна українська партія (РУП)", "Народна рада", "ЗУНР"], correct: 1, explanation: "Революційна українська партія (РУП, 1900) – перша масова українська партія." },
+            { period: 6, question: "До складу яких двох держав входили українські землі наприкінці XIX ст.?", options: ["Росія і Туреччина", "Росія і Австро-Угорщина", "Польща і Литва", "Росія і Пруссія"], correct: 1, explanation: "Більша частина – під Росією, Галичина, Буковина й Закарпаття – під Австро-Угорщиною." },
+
+            // Період 7: XX–XXI ст.
+            { period: 7, question: "Коли була проголошена незалежність України?", options: ["1989 р.", "1990 р.", "1991 р.", "1992 р."], correct: 2, explanation: "24 серпня 1991 р. – Верховна Рада проголосила незалежність." },
+            { period: 7, question: "Яка була тривалість українсько-польської війни за Галичину?", options: ["1919–1920", "1920–1921", "1921–1922", "1918–1919"], correct: 3, explanation: "Листопад 1918 – липень 1919 р. – українсько-польська війна за Галичину." },
+            { period: 7, question: "Коли стався Голодомор в Україні?", options: ["1930–1931", "1932–1933", "1934–1935", "1936–1937"], correct: 1, explanation: "1932–1933 рр. – штучно організований Сталіним голод в Україні." },
+            { period: 7, question: "Скільки людей загинуло під час Голодомору?", options: ["1 млн", "3–5 млн", "7–10 млн", "15 млн"], correct: 2, explanation: "За різними оцінками, загинуло від 3,5 до 7–10 млн українців." },
+            { period: 7, question: "Коли почалась Велика Вітчизняна війна (напад на СРСР)?", options: ["1939 р.", "1940 р.", "1941 р.", "1942 р."], correct: 2, explanation: "22 червня 1941 р. – Німеччина розпочала операцію 'Барбаросса'." },
+            { period: 7, question: "Коли відбулась Чорнобильська катастрофа?", options: ["1984 р.", "1985 р.", "1986 р.", "1987 р."], correct: 2, explanation: "26 квітня 1986 р. – вибух на Чорнобильській АЕС." },
+            { period: 7, question: "Коли відбулась Помаранчева революція?", options: ["2002 р.", "2003 р.", "2004 р.", "2005 р."], correct: 2, explanation: "2004 р. – масові протести проти фальсифікації президентських виборів." },
+            { period: 7, question: "Коли Росія анексувала Крим?", options: ["2012 р.", "2013 р.", "2014 р.", "2015 р."], correct: 2, explanation: "Березень 2014 р. – незаконна анексія Криму Росією." },
+            { period: 7, question: "Коли розпочалась війна на Донбасі?", options: ["2013 р.", "2014 р.", "2015 р.", "2016 р."], correct: 1, explanation: "Квітень 2014 р. – початок збройного конфлікту на Донбасі." },
+            { period: 7, question: "Коли розпочалось повномасштабне вторгнення Росії?", options: ["2021 р.", "2022 р.", "2023 р.", "2024 р."], correct: 1, explanation: "24 лютого 2022 р. – повномасштабне вторгнення Росії в Україну." },
+            { period: 7, question: "Що таке УНР?", options: ["Унія народних республік", "Українська Народна Республіка", "Українська Народна Рада", "Унійна народна рада"], correct: 1, explanation: "УНР (1917–1921) – Українська Народна Республіка, перша спроба відновити державність." },
+            { period: 7, question: "Коли проголошено ЗУНР?", options: ["1917 р.", "1918 р.", "1919 р.", "1920 р."], correct: 1, explanation: "1 листопада 1918 р. – проголошено Західноукраїнську Народну Республіку." },
+            { period: 7, question: "Коли відбувся Революція Гідності (Євромайдан)?", options: ["2010–2011", "2012–2013", "2013–2014", "2014–2015"], correct: 2, explanation: "Листопад 2013 – лютий 2014 р. – Революція Гідності, що призвела до зміни влади." },
+            { period: 7, question: "Коли Україна прийняла чинну Конституцію?", options: ["1991 р.", "1994 р.", "1996 р.", "2000 р."], correct: 2, explanation: "28 червня 1996 р. – Верховна Рада прийняла Конституцію України." },
+            { period: 7, question: "Який статус мав ядерний арсенал України після незалежності?", options: ["Зберегла все озброєння", "Повністю знищила за Будапештським меморандумом 1994 р.", "Передала Росії без компенсації", "Продала іншим країнам"], correct: 1, explanation: "За Будапештським меморандумом 1994 р. Україна відмовилась від ядерної зброї в обмін на гарантії безпеки." },
+            { period: 7, question: "Коли Верховна Рада ухвалила Декларацію про державний суверенітет?", options: ["1988 р.", "1989 р.", "1990 р.", "1991 р."], correct: 2, explanation: "16 липня 1990 р. – Декларація про державний суверенітет України." },
+
+            // ===== ПИТАННЯ НА ОСНОВІ ДАТ З PDF =====
+
+            // Стародавня історія
+            { period: 1, question: "Коли відбулась Велика грецька колонізація Північного Причорномор'я?", options: ["X–VIII ст. до н. е.", "VIII–VI ст. до н. е.", "V–III ст. до н. е.", "III–I ст. до н. е."], correct: 1, explanation: "VIII–VI ст. до н. е. – греки засновували колонії (Ольвія, Херсонес, Пантікапей) на узбережжі Чорного моря." },
+            { period: 1, question: "Коли відбулось Велике розселення слов'ян?", options: ["I–III ст.", "IV–V ст.", "Друга половина V–VII ст.", "VIII–IX ст."], correct: 2, explanation: "Друга половина V–VII ст. – масове переселення слов'янських племен по Європі." },
+
+            // Київська Русь
+            { period: 2, question: "Коли Аскольд здійснив похід на Константинополь і уклав перший договір з Візантією?", options: ["840 р.", "860 р.", "882 р.", "907 р."], correct: 1, explanation: "860 р. – похід Аскольда на Константинополь, укладення першого договору Русі з Візантією." },
+            { period: 2, question: "Яка подія відбулась у 882 р.?", options: ["Хрещення Русі", "Похід Аскольда", "Об'єднання Русі Олегом", "Любецький з'їзд"], correct: 2, explanation: "882 р. – Олег об'єднав північні та південні руські землі, захопивши Київ." },
+            { period: 2, question: "Коли Ярослав Мудрий розгромив печенігів?", options: ["1019 р.", "1036 р.", "1054 р.", "1097 р."], correct: 1, explanation: "1036 р. – Ярослав Мудрий остаточно розгромив печенігів під Києвом." },
+            { period: 2, question: "Що таке Остромирове Євангеліє і коли воно створене?", options: ["Перший юридичний кодекс, 1054 р.", "Найдавніша датована книга Русі, 1056–1057 рр.", "Літопис, 1113 р.", "Поетичний твір, 1187 р."], correct: 1, explanation: "1056–1057 рр. – створення Остромирового Євангелія, найдавнішої точно датованої рукописної книги Русі." },
+            { period: 2, question: "Коли відбувся Любецький з'їзд князів?", options: ["1054 р.", "1097 р.", "1113 р.", "1187 р."], correct: 1, explanation: "1097 р. – Любецький з'їзд (снем) закріпив принцип 'кожен тримає вотчину свою'." },
+            { period: 2, question: "Коли була укладена 'Повість минулих літ'?", options: ["1097 р.", "1113 р.", "1150 р.", "1187 р."], correct: 1, explanation: "1113 р. – Нестор Літописець уклав 'Повість минулих літ' у Києво-Печерській лаврі." },
+            { period: 2, question: "Коли вперше згадується назва 'Україна' у писемних джерелах?", options: ["1054 р.", "1113 р.", "1187 р.", "1199 р."], correct: 2, explanation: "1187 р. – перша згадка назви 'Україна' в Іпатіївському літописі, також рік створення 'Слова о полку Ігоревім'." },
+
+            // Галицько-Волинське та монгольська навала
+            { period: 3, question: "Яка подія відбулась у 1223 р.?", options: ["Захоплення Києва монголами", "Битва на річці Калка", "Утворення Галицько-Волинської держави", "Коронація Данила"], correct: 1, explanation: "1223 р. – битва на річці Калка, перше зіткнення руських князів з монголами." },
+            { period: 3, question: "Коли монголи захопили Київ?", options: ["1223 р.", "1238 р.", "1240 р.", "1253 р."], correct: 2, explanation: "1240 р. – хан Батий зруйнував і захопив Київ." },
+            { period: 3, question: "Коли тривало правління Данила Романовича (Галицького)?", options: ["1199–1238 рр.", "1238–1264 рр.", "1253–1280 рр.", "1264–1301 рр."], correct: 1, explanation: "1238–1264 рр. – правління Данила Романовича, найвизначнішого правителя Галицько-Волинської держави." },
+
+            // Литовсько-польський період
+            { period: 4, question: "Коли відбулась битва на Синіх Водах?", options: ["1340 р.", "1362 р.", "1385 р.", "1410 р."], correct: 1, explanation: "1362 р. – литовський князь Ольгерд розбив татар на Синіх Водах, приєднавши Поділля та Київщину." },
+            { period: 4, question: "Яка подія відбулась у 1385 р.?", options: ["Битва на Синіх Водах", "Кревська унія", "Городельська унія", "Люблінська унія"], correct: 1, explanation: "1385 р. – Кревська унія об'єднала Велике князівство Литовське з Польщею в особистій унії." },
+            { period: 4, question: "Коли утворилось Кримське ханство?", options: ["Початок XV ст.", "40-і роки XV ст.", "Кінець XV ст.", "Початок XVI ст."], correct: 1, explanation: "40-і роки XV ст. – утворення Кримського ханства як самостійної держави." },
+            { period: 4, question: "Коли Кримське ханство визнало залежність від Османської імперії?", options: ["1456 р.", "1478 р.", "1492 р.", "1514 р."], correct: 1, explanation: "1478 р. – Кримське ханство визнало васальну залежність від Османської імперії." },
+            { period: 4, question: "Коли відбулась битва під Оршею?", options: ["1492 р.", "1514 р.", "1556 р.", "1569 р."], correct: 1, explanation: "1514 р. – битва під Оршею, де польсько-литовські війська перемогли московське військо." },
+            { period: 4, question: "Коли було створено Пересопницьке Євангеліє?", options: ["1514–1520 рр.", "1540–1545 рр.", "1556–1561 рр.", "1569–1576 рр."], correct: 2, explanation: "1556–1561 рр. – створення Пересопницького Євангелія, важливої пам'ятки української мови." },
+
+            // Козацька доба
+            { period: 5, question: "Коли відбулась Хотинська битва?", options: ["1618 р.", "1621 р.", "1625 р.", "1632 р."], correct: 1, explanation: "1621 р. – Хотинська битва, де козаки під проводом Сагайдачного зупинили турецько-татарське військо." },
+            { period: 5, question: "Коли була укладена Куруківська угода?", options: ["1621 р.", "1625 р.", "1632 р.", "1637 р."], correct: 1, explanation: "1625 р. – Куруківська угода між козацтвом і Річчю Посполитою, що обмежила козацький реєстр." },
+            { period: 5, question: "Коли заснована Києво-Могилянська колегія?", options: ["1621 р.", "1625 р.", "1632 р.", "1640 р."], correct: 2, explanation: "1632 р. – Петро Могила заснував Києво-Могилянську колегію (майбутню академію)." },
+            { period: 5, question: "Що відбулось у 1637–1638 рр.?", options: ["Хотинська битва", "Куруківська угода", "Повстання Павлюка, Острянина та Гуні", "Зборівська битва"], correct: 2, explanation: "1637–1638 рр. – великі козацькі повстання під проводом Павла Павлюка, Якова Острянина та Дмитра Гуні." },
+            { period: 5, question: "Яка подія відбулась у 1649 р.?", options: ["Корсунська битва", "Зборівська битва та Зборівський договір", "Берестецька битва", "Батозька битва"], correct: 1, explanation: "1649 р. – Зборівська битва та укладення Зборівського договору, що визнавав козацьку автономію." },
+            { period: 5, question: "Що сталось у 1652 р.?", options: ["Берестецька битва", "Батозька битва", "Жванецька облога", "Переяславська рада"], correct: 1, explanation: "1652 р. – Батозька битва, блискуча перемога Хмельницького над польським військом." },
+            { period: 5, question: "Коли відбулась Переяславська рада?", options: ["1652 р.", "1653 р.", "1654 р.", "1656 р."], correct: 2, explanation: "1654 р. – Переяславська рада і підписання 'Березневих статей' — договір з Московським царством." },
+            { period: 5, question: "Яка подія відбулась у 1658 р.?", options: ["Переяславська рада", "Гадяцький договір", "Конотопська битва", "Андрусівське перемир'я"], correct: 1, explanation: "1658 р. – Гадяцький договір між Гетьманщиною та Річчю Посполитою (союз проти Москви)." },
+            { period: 5, question: "Коли відбулась Конотопська битва?", options: ["1658 р.", "1659 р.", "1667 р.", "1681 р."], correct: 1, explanation: "1659 р. – Конотопська битва, де гетьман Виговський розгромив московське військо." },
+            { period: 5, question: "Що таке Андрусівське перемир'я і коли воно укладено?", options: ["1654 р. – союз з Москвою", "1667 р. – поділ України між Москвою і Польщею", "1681 р. – мир з Туреччиною", "1686 р. – 'Вічний мир'"], correct: 1, explanation: "1667 р. – Андрусівське перемир'я: лівобережна Україна відходила до Москви, правобережна – до Польщі." },
+            { period: 5, question: "Коли укладено Бахчисарайський мирний договір?", options: ["1667 р.", "1681 р.", "1686 р.", "1708 р."], correct: 1, explanation: "1681 р. – Бахчисарайський мирний договір між Московським царством, Туреччиною та Кримом." },
+            { period: 5, question: "Що означає 'Вічний мир' 1686 р.?", options: ["Мир Росії з Туреччиною", "Мир між Московським царством і Річчю Посполитою, закріпив поділ України", "Мир Гетьманщини з Польщею", "Мир між козаками і татарами"], correct: 1, explanation: "1686 р. – 'Вічний мир' остаточно закріпив поділ України між Москвою і Польщею." },
+            { period: 5, question: "Яка подія відбулась у 1708 р.?", options: ["Полтавська битва", "Конституція Орлика", "Українсько-шведський союз і зруйнування Батурина", "Ліквідація Гетьманщини"], correct: 2, explanation: "1708 р. – Мазепа уклав союз зі Швецією, московські війська зруйнували гетьманську столицю Батурин." },
+            { period: 5, question: "Що відбулось у 1710 р.?", options: ["Полтавська битва", "Конституція Пилипа Орлика", "Ліквідація козацтва на Правобережжі", "Заснування Нової Січі"], correct: 1, explanation: "1710 р. – Пилип Орлик уклав 'Конституцію' – одну з перших у світі конституцій." },
+            { period: 5, question: "Коли було остаточно ліквідовано гетьманство в Україні?", options: ["1709 р.", "1734 р.", "1764 р.", "1775 р."], correct: 2, explanation: "1764 р. – Катерина II остаточно ліквідувала посаду гетьмана і Гетьманщину." },
+            { period: 5, question: "Що таке Коліївщина і коли вона відбулась?", options: ["Козацьке повстання 1648 р.", "Гайдамацьке повстання 1768 р. на Правобережжі", "Повстання 1775 р. проти ліквідації Січі", "Розселення козаків 1734 р."], correct: 1, explanation: "1768 р. – Коліївщина, масове гайдамацьке повстання на Правобережній Україні." },
+
+            // Російська і Австрійська імперії XIX ст.
+            { period: 6, question: "Коли вийшла друком 'Енеїда' Івана Котляревського?", options: ["1789 р.", "1798 р.", "1805 р.", "1816 р."], correct: 1, explanation: "1798 р. – вихід першого видання 'Енеїди' Котляревського, початок нової української літератури." },
+            { period: 6, question: "Коли відбулось повстання Чернігівського полку?", options: ["Листопад 1825 р.", "Грудень 1825 – січень 1826 р.", "Лютий 1826 р.", "Березень 1826 р."], correct: 1, explanation: "Грудень 1825 – січень 1826 р. – повстання Чернігівського полку, пов'язане з декабристським рухом." },
+            { period: 6, question: "Коли вийшло перше видання 'Кобзаря' Тараса Шевченка?", options: ["1837 р.", "1840 р.", "1846 р.", "1861 р."], correct: 1, explanation: "1840 р. – перше видання 'Кобзаря', що стало маніфестом нової української літератури." },
+            { period: 6, question: "Коли діяло Кирило-Мефодіївське братство?", options: ["1840–1845 рр.", "1843–1846 рр.", "1846–1847 рр.", "1848–1850 рр."], correct: 2, explanation: "1846–1847 рр. – діяльність Кирило-Мефодіївського братства, першої таємної політичної організації України." },
+            { period: 6, question: "Яку подію означає 19 лютого 1861 р.?", options: ["Валуєвський циркуляр", "Скасування кріпосного права", "Польське повстання", "Емський указ"], correct: 1, explanation: "19 лютого 1861 р. – царський маніфест Олександра II про скасування кріпосного права." },
+            { period: 6, question: "Що таке Валуєвський циркуляр?", options: ["Закон про земельну реформу 1861 р.", "Указ 1863 р. про заборону видання книг українською мовою", "Маніфест про автономію 1876 р.", "Закон про скасування панщини"], correct: 1, explanation: "1863 р. – Валуєвський циркуляр забороняв видання навчальної та релігійної літератури українською мовою." },
+            { period: 6, question: "Коли було видано Емський указ?", options: ["1863 р.", "1868 р.", "1876 р.", "1881 р."], correct: 2, explanation: "1876 р. – Емський указ Олександра II посилив заборону вживання і друку українською мовою." },
+            { period: 6, question: "Коли у Львові створили товариство 'Просвіта'?", options: ["1863 р.", "1868 р.", "1873 р.", "1890 р."], correct: 1, explanation: "1868 р. – заснування у Львові культурно-освітнього товариства 'Просвіта'." },
+            { period: 6, question: "Коли діяла 'Руська трійця' у Галичині?", options: ["1820–1825 рр.", "1833–1837 рр.", "1840–1848 рр.", "1848–1860 рр."], correct: 1, explanation: "1833–1837 рр. – 'Руська трійця' (Шашкевич, Вагилевич, Головацький) – перший гурток культурного відродження в Галичині." },
+            { period: 6, question: "Коли було скасовано панщину в Галичині?", options: ["1830 р.", "1840 р.", "1848 р.", "1861 р."], correct: 2, explanation: "1848 р. – скасування панщини в Галичині під час революції ('Весна народів') в Австрійській імперії." },
+            { period: 6, question: "Коли утворено Русько-українську радикальну партію (першу партію в Галичині)?", options: ["1873 р.", "1880 р.", "1890 р.", "1899 р."], correct: 2, explanation: "1890 р. – заснування Русько-української радикальної партії (РУРП) – першої партії в Галичині." },
+            { period: 6, question: "Коли утворено Революційну українську партію (РУП) – першу партію Наддніпрянщини?", options: ["1897 р.", "1900 р.", "1905 р.", "1908 р."], correct: 1, explanation: "1900 р. – утворення РУП, першої масової політичної партії Наддніпрянської України." },
+
+            // XX–XXI ст.
+            { period: 7, question: "Яка подія відбулась у серпні 1914 р. в Галичині?", options: ["Брусиловський прорив", "Утворення Головної української ради та легіону УСС", "Галицька битва", "Утворення ОУН"], correct: 1, explanation: "Серпень 1914 р. – утворення Головної української ради, формування легіону Українських Січових Стрільців (УСС)." },
+            { period: 7, question: "Коли утворено Українську Центральну Раду?", options: ["Лютий 1917 р.", "Березень 1917 р.", "Квітень 1917 р.", "Червень 1917 р."], correct: 1, explanation: "Березень 1917 р. – утворення Української Центральної Ради після Лютневої революції в Росії." },
+            { period: 7, question: "Що проголосив Перший Універсал Центральної Ради?", options: ["Незалежність УНР", "Автономію України у складі Росії", "Утворення ЗУНР", "Акт злуки"], correct: 1, explanation: "Червень 1917 р. – Перший Універсал проголосив автономію України, не розриваючи з Росією." },
+            { period: 7, question: "Коли Четвертий Універсал проголосив незалежність УНР?", options: ["Листопад 1917 р.", "9 (22) січня 1918 р.", "29 квітня 1918 р.", "22 січня 1919 р."], correct: 1, explanation: "9 (22) січня 1918 р. – Четвертий Універсал УЦР проголосив незалежність Української Народної Республіки." },
+            { period: 7, question: "Коли відбувся бій під Крутами?", options: ["Грудень 1917 р.", "Січень 1918 р.", "Лютий 1918 р.", "Березень 1918 р."], correct: 1, explanation: "Січень 1918 р. – бій під Крутами, де студенти й гімназисти обороняли підступи до Києва від більшовиків." },
+            { period: 7, question: "Коли П. Скоропадський прийшов до влади як Гетьман Української Держави?", options: ["Лютий 1918 р.", "29 квітня 1918 р.", "Листопад 1918 р.", "Січень 1919 р."], correct: 1, explanation: "29 квітня 1918 р. – державний переворот, П. Скоропадський проголосив себе гетьманом." },
+            { period: 7, question: "Коли проголошено ЗУНР?", options: ["1 листопада 1918 р.", "13 листопада 1918 р.", "14 листопада 1918 р.", "22 січня 1919 р."], correct: 1, explanation: "13 листопада 1918 р. – проголошення Західноукраїнської Народної Республіки у Львові." },
+            { period: 7, question: "Що сталось 22 січня 1919 р.?", options: ["Проголошення ЗУНР", "Бій під Крутами", "Проголошення Акта злуки УНР та ЗУНР", "Утворення Директорії"], correct: 2, explanation: "22 січня 1919 р. – на Софійській площі в Києві проголошено Акт злуки УНР та ЗУНР." },
+            { period: 7, question: "Коли укладено Ризький мирний договір?", options: ["1919 р.", "Березень 1921 р.", "1922 р.", "1923 р."], correct: 1, explanation: "Березень 1921 р. – Ризький мирний договір між Польщею і радянською Росією, поділив українські землі." },
+            { period: 7, question: "Коли УСРР увійшла до складу СРСР?", options: ["1921 р.", "1922 р.", "1923 р.", "1924 р."], correct: 1, explanation: "1922 р. – входження Радянської України до складу Союзу РСР." },
+            { period: 7, question: "Коли утворено ОУН?", options: ["1925 р.", "1927 р.", "1929 р.", "1931 р."], correct: 2, explanation: "1929 р. – у Відні засновано Організацію українських націоналістів (ОУН)." },
+            { period: 7, question: "Коли відбувся Голодомор в Україні?", options: ["1929–1930 рр.", "1930–1931 рр.", "1932–1933 рр.", "1933–1934 рр."], correct: 2, explanation: "1932–1933 рр. – Голодомор, штучно організований Сталіним голод, що знищив мільйони українців." },
+            { period: 7, question: "Коли столицю УРСР перенесли з Харкова до Києва?", options: ["1932 р.", "1934 р.", "1937 р.", "1939 р."], correct: 1, explanation: "1934 р. – перенесення столиці УРСР з Харкова до Києва." },
+            { period: 7, question: "Коли проголошено незалежність Карпатської України?", options: ["1938 р.", "15 березня 1939 р.", "1 вересня 1939 р.", "Червень 1941 р."], correct: 1, explanation: "15 березня 1939 р. – проголошення незалежності Карпатської України на чолі з А. Волошиним." },
+            { period: 7, question: "Коли підписано пакт Молотова–Ріббентропа?", options: ["1 вересня 1939 р.", "23 серпня 1939 р.", "22 червня 1941 р.", "30 червня 1941 р."], correct: 1, explanation: "23 серпня 1939 р. – радянсько-німецький пакт про ненапад, таємний протокол передбачав поділ Польщі." },
+            { period: 7, question: "Коли проголошено Акт відновлення Української Держави?", options: ["22 червня 1941 р.", "30 червня 1941 р.", "14 жовтня 1942 р.", "6 листопада 1943 р."], correct: 1, explanation: "30 червня 1941 р. – ОУН-Б проголосила Акт відновлення Української Держави у Львові." },
+            { period: 7, question: "Коли утворено УПА?", options: ["Червень 1941 р.", "14 жовтня 1942 р.", "6 листопада 1943 р.", "28 жовтня 1944 р."], correct: 1, explanation: "14 жовтня 1942 р. – офіційна дата створення Української повстанської армії." },
+            { period: 7, question: "Коли Київ було звільнено від нацистської окупації?", options: ["Серпень 1943 р.", "6 листопада 1943 р.", "Лютий 1944 р.", "Жовтень 1944 р."], correct: 1, explanation: "6 листопада 1943 р. – визволення Києва від нацистських окупантів." },
+            { period: 7, question: "Коли Україна стала співзасновницею ООН?", options: ["1944 р.", "Квітень 1945 р.", "Вересень 1945 р.", "1947 р."], correct: 1, explanation: "Квітень 1945 р. – Україна (УРСР) стала однією із співзасновниць Організації Об'єднаних Націй." },
+            { period: 7, question: "Коли Кримська область увійшла до складу УРСР?", options: ["1945 р.", "Лютий 1954 р.", "1956 р.", "1962 р."], correct: 1, explanation: "Лютий 1954 р. – передача Кримської області зі складу РРФСР до складу УРСР за рішенням Хрущова." },
+            { period: 7, question: "Що відбулось на XX з'їзді КПРС у 1956 р.?", options: ["Прийняття Конституції УРСР", "Засудження культу особи Сталіна", "Початок перебудови", "Ліквідація ГУТАБу"], correct: 1, explanation: "1956 р. – на XX з'їзді КПРС Хрущов виступив з доповіддю про засудження культу особи Сталіна." },
+            { period: 7, question: "Коли утворено Українську Гельсінську групу (УГГ)?", options: ["1972 р.", "1974 р.", "1976 р.", "1980 р."], correct: 2, explanation: "1976 р. – утворення Української громадської групи сприяння виконанню Гельсінських угод (УГГ)." },
+            { period: 7, question: "Коли розпочалась 'перебудова' в СРСР?", options: ["Березень 1984 р.", "Квітень 1985 р.", "Лютий 1986 р.", "Серпень 1987 р."], correct: 1, explanation: "Квітень 1985 р. – Горбачов проголосив курс на 'перебудову' і 'гласність'." },
+            { period: 7, question: "Коли відбулась катастрофа на Чорнобильській АЕС?", options: ["26 квітня 1985 р.", "26 квітня 1986 р.", "26 квітня 1987 р.", "26 квітня 1988 р."], correct: 1, explanation: "26 квітня 1986 р. – вибух на 4-му реакторі Чорнобильської АЕС, наймасштабніша ядерна катастрофа." },
+            { period: 7, question: "Коли прийнято Декларацію про державний суверенітет України?", options: ["Березень 1990 р.", "16 липня 1990 р.", "24 серпня 1991 р.", "1 грудня 1991 р."], correct: 1, explanation: "16 липня 1990 р. – Верховна Рада УРСР прийняла Декларацію про державний суверенітет." },
+            { period: 7, question: "Коли прийнято Акт проголошення незалежності України?", options: ["16 липня 1990 р.", "24 серпня 1991 р.", "1 грудня 1991 р.", "6 грудня 1991 р."], correct: 1, explanation: "24 серпня 1991 р. – Верховна Рада ухвалила Акт проголошення незалежності України." },
+            { period: 7, question: "Коли відбувся всеукраїнський референдум і обрано першого Президента?", options: ["24 серпня 1991 р.", "1 грудня 1991 р.", "6 грудня 1991 р.", "28 червня 1992 р."], correct: 1, explanation: "1 грудня 1991 р. – референдум підтвердив незалежність, Президентом обрано Л. Кравчука." },
+            { period: 7, question: "Коли прийнято Конституцію України?", options: ["24 серпня 1991 р.", "Вересень 1996 р.", "28 червня 1996 р.", "1 грудня 1991 р."], correct: 2, explanation: "28 червня 1996 р. – Верховна Рада ухвалила Конституцію незалежної України." },
+            { period: 7, question: "Коли введено національну грошову одиницю – гривню?", options: ["Червень 1996 р.", "Вересень 1996 р.", "Березень 1997 р.", "Грудень 1996 р."], correct: 1, explanation: "Вересень 1996 р. – запровадження гривні як національної грошової одиниці України." },
+            { period: 7, question: "Коли підписано Угоду про асоціацію України з ЄС?", options: ["2013 р.", "2014 р.", "2015 р.", "2016 р."], correct: 1, explanation: "2014 р. – підписання Угоди про асоціацію між Україною та Європейським Союзом." }
+        ];
+
+        const periodNames = ["Усі періоди", "Давня історія", "Київська Русь", "Галицько-Волинське князівство", "Литовсько-польський період", "Козацька доба", "Російська imperio", "XX–XXI ст."];
+
+        let currentTestQuestion = 0;
+        let testScore = 0;
+        let selectedPeriod = 0;
+        let currentQuestions = [];
+        let userProgress = JSON.parse(localStorage.getItem('nmtProgress')) || { testsCompleted: 0, correctAnswers: 0, bestScore: 0 };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats();
+            renderHetmans();
+            renderTreaties();
+            renderParties();
+            renderFlashcards();
+        });
+
+        function switchSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            if (section === 'test') {
+                renderPeriodFilter();
+                selectPeriod(0);
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function renderHetmans(filtered = null) {
+            const content = document.getElementById('hetmansContent');
+            const toRender = filtered || hetmans;
+            content.innerHTML = toRender.map(h => `
+                <div class="content-card">
+                    <h3>${h.name}</h3>
+                    <p><strong>Роки:</strong> ${h.years}</p>
+                    <p><strong>Період:</strong> ${h.period}</p>
+                    <p><strong>Досягнення:</strong> ${h.achievements}</p>
+                    <p><strong>Смерть:</strong> ${h.death}</p>
+                </div>
+            `).join('');
+        }
+
+        function filterHetmans() {
+            const query = document.getElementById('hetmanSearch').value.toLowerCase();
+            if (!query) { renderHetmans(); return; }
+            const filtered = hetmans.filter(h => h.name.toLowerCase().includes(query) || h.achievements.toLowerCase().includes(query));
+            renderHetmans(filtered);
+        }
+
+        function renderTreaties(filtered = null) {
+            const content = document.getElementById('treatiesContent');
+            const toRender = filtered || treaties;
+            content.innerHTML = toRender.map(t => `
+                <div class="content-card">
+                    <h3>${t.name} (${t.year})</h3>
+                    <p><strong>Учасники:</strong> ${t.parties}</p>
+                    <p><strong>Опис:</strong> ${t.description}</p>
+                    <p><strong>Значення:</strong> ${t.significance}</p>
+                </div>
+            `).join('');
+        }
+
+        function filterTreaties() {
+            const query = document.getElementById('treatySearch').value.toLowerCase();
+            if (!query) { renderTreaties(); return; }
+            const filtered = treaties.filter(t => t.name.toLowerCase().includes(query) || t.description.toLowerCase().includes(query));
+            renderTreaties(filtered);
+        }
+
+        function renderParties(filtered = null) {
+            const content = document.getElementById('partiesContent');
+            const toRender = filtered || parties;
+            content.innerHTML = toRender.map(p => `
+                <div class="content-card">
+                    <h3>${p.name}</h3>
+                    <p><strong>Засновано:</strong> ${p.founded}</p>
+                    <p><strong>Лідер:</strong> ${p.leader}</p>
+                    <p><strong>Ідеологія:</strong> ${p.ideology}</p>
+                    <p><strong>Період:</strong> ${p.period}</p>
+                    <p><strong>Значення:</strong> ${p.significance}</p>
+                </div>
+            `).join('');
+        }
+
+        function filterParties() {
+            const query = document.getElementById('partySearch').value.toLowerCase();
+            if (!query) { renderParties(); return; }
+            const filtered = parties.filter(p => p.name.toLowerCase().includes(query) || p.ideology.toLowerCase().includes(query));
+            renderParties(filtered);
+        }
+
+        function renderFlashcards() {
+            const grid = document.getElementById('flashcardsGrid');
+            grid.innerHTML = flashcards.map((card, idx) => `
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">${card.front}</div>
+                        <div class="flashcard-back">${card.back}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPeriodFilter() {
+            const filter = document.getElementById('periodFilter');
+            filter.innerHTML = periodNames.map((name, idx) => `
+                <button class="period-btn ${idx === 0 ? 'active' : ''}" onclick="selectPeriod(${idx})">${name}</button>
+            `).join('');
+        }
+
+        function selectPeriod(periodId) {
+            selectedPeriod = periodId;
+            currentTestQuestion = 0;
+            testScore = 0;
+            document.querySelectorAll('.period-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === periodId);
+            });
+            getFilteredQuestions();
+            renderTest();
+        }
+
+        function getFilteredQuestions() {
+            let filtered = selectedPeriod === 0 ? allQuestions : allQuestions.filter(q => q.period === selectedPeriod);
+            currentQuestions = filtered.map(q => {
+                const prepared = {...q};
+                const correctAnswer = prepared.options[prepared.correct];
+                prepared.options = shuffleArray(prepared.options);
+                prepared.correct = prepared.options.indexOf(correctAnswer);
+                return prepared;
+            });
+        }
+
+        function renderTest() {
+            if (currentQuestions.length === 0) return;
+            const q = currentQuestions[currentTestQuestion];
+            const testContent = document.getElementById('testContent');
+            testContent.innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">Питання ${currentTestQuestion + 1} з ${currentQuestions.length}</div>
+                    <div class="question-text">${q.question}</div>
+                    <ul class="options-list">
+                        ${q.options.map((opt, i) => `<li class="option" onclick="selectOption(${i})">${opt}</li>`).join('')}
+                    </ul>
+                    <div class="explanation" id="explanation"><strong>Пояснення:</strong><br>${q.explanation}</div>
+                </div>
+            `;
+            document.getElementById('questionCounter').textContent = `${currentTestQuestion + 1} / ${currentQuestions.length}`;
+        }
+
+        function selectOption(index) {
+            const q = currentQuestions[currentTestQuestion];
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                opt.classList.remove('selected', 'correct', 'wrong');
+                if (i === index) {
+                    opt.classList.add('selected');
+                    if (i === q.correct) opt.classList.add('correct');
+                    else opt.classList.add('wrong');
+                }
+                if (i === q.correct && i !== index) opt.classList.add('correct');
+                opt.onclick = null;
+            });
+            document.getElementById('explanation').classList.add('show');
+            if (index === q.correct) testScore++;
+        }
+
+        function nextQuestion() {
+            if (currentTestQuestion < currentQuestions.length - 1) {
+                currentTestQuestion++;
+                renderTest();
+            } else {
+                finishTest();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentTestQuestion > 0) {
+                currentTestQuestion--;
+                renderTest();
+            }
+        }
+
+        function finishTest() {
+            const percentage = Math.round((testScore / currentQuestions.length) * 100);
+            const testContent = document.getElementById('testContent');
+            testContent.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">${percentage >= 80 ? '🎉' : percentage >= 60 ? '👍' : '📚'}</div>
+                    <h2 style="margin-bottom: 20px;">Тест завершено!</h2>
+                    <p style="font-size: 1.3rem; margin-bottom: 30px;">
+                        Результат: <strong style="color: var(--primary-blue);">${testScore} з ${currentQuestions.length}</strong> (${percentage}%)
+                    </p>
+                    <button class="btn btn-primary" onclick="restartTest()" style="padding: 15px 40px;">Пройти ще раз</button>
+                </div>
+            `;
+            userProgress.testsCompleted++;
+            userProgress.correctAnswers += testScore;
+            userProgress.bestScore = Math.max(userProgress.bestScore, percentage);
+            saveProgress();
+            updateStats();
+        }
+
+        function restartTest() {
+            currentTestQuestion = 0;
+            testScore = 0;
+            selectPeriod(selectedPeriod);
+        }
+
+        function updateStats() {
+            document.getElementById('testsCompleted').textContent = userProgress.testsCompleted;
+            document.getElementById('correctAnswers').textContent = userProgress.correctAnswers;
+            document.getElementById('bestScore').textContent = userProgress.bestScore + '%';
+        }
+
+        function saveProgress() {
+            localStorage.setItem('nmtProgress', JSON.stringify(userProgress));
+        }
+    </script>
+</body>
+</html>
